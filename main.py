@@ -15,17 +15,25 @@ def main():
     # Parse the data into a DataFrame
     df = pd.read_csv(StringIO(data), sep=';')
     
-    print("Original Data:")
-    print(df)
-    print("\n" + "="*50 + "\n")
+    # For debugging purposes:
+    # print("Original Data:")
+    # print(df)
+    # print("\n" + "="*50 + "\n")
     
     # Apply transformations
     df_transformed = transform_data(df)
     
     print("Transformed Data:")
     print(df_transformed)
-    print("\nData Types:")
-    print(df_transformed.dtypes)
+    
+    # Convert back to string format
+    stringified_data = df_transformed.to_csv(sep=';', index=False, lineterminator='\n')
+    print("\nStringified Data:")
+    print(repr(stringified_data))
+
+    # For debugging purposes:
+    # print("\nData Types:")
+    # print(df_transformed.dtypes)
 
 
 def transform_data(df):
